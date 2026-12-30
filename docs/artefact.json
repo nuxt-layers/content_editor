@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "profile": "conceptual",
+  "id": "content-editor",
+  "name": "Content Editor",
+  "description": "Reusable schema-directed editorial presentation, formatted fields and collaborative document, spreadsheet, whiteboard, slide presentation, semantic diagram and compatible specialist editing through authoritative owner contracts.",
+  "kind": "presentation",
+  "subtype": "presentation-kit",
+  "classification": "presentation",
+  "ownership": "none",
+  "designRecord": "docs/presentation/content-editor/presentation-record.md",
+  "provides": [
+    {
+      "id": "editor-presentation",
+      "type": "presentation",
+      "description": "Generic source-owner document workspace."
+    },
+    {
+      "id": "field-editing",
+      "type": "presentation",
+      "description": "Independent profile-bound formatted field editor."
+    },
+    {
+      "id": "collaboration-presentation",
+      "type": "presentation",
+      "description": "Authorised live editing, presence and checkpoint recovery presentation."
+    },
+    {
+      "id": "specialist-editing",
+      "type": "presentation",
+      "description": "Owner-backed spreadsheet, whiteboard, slide presentation, semantic diagram and compatible specialist editing controls and versioned editor selection."
+    },
+    {
+      "id": "error-definitions",
+      "type": "errors",
+      "description": "Stable editor-originated safe error catalogue."
+    },
+    {
+      "id": "help-resources",
+      "type": "data",
+      "description": "Native contextual help contributions."
+    },
+    {
+      "id": "internationalisation-resources",
+      "type": "data",
+      "description": "Owned interface message contributions."
+    }
+  ],
+  "requires": [
+    {
+      "id": "rich-text",
+      "optional": false,
+      "rationale": "Canonical format, validation and safe-tree model.",
+      "scope": "All presentation modes"
+    },
+    {
+      "id": "ui",
+      "optional": false,
+      "rationale": "Accessible primitives and safe rendering.",
+      "scope": "All presentation modes"
+    },
+    {
+      "id": "theme-manager",
+      "optional": false,
+      "rationale": "Effective semantic theme.",
+      "scope": "All presentation modes"
+    },
+    {
+      "id": "publisher",
+      "optional": true,
+      "rationale": "Authoritative document, structured-content and versioned format definitions, collaborative sessions, checkpoint, revision and lifecycle contracts.",
+      "scope": "All managed document and specialist modes",
+      "absenceMode": "Managed modes unavailable; standalone supplied field editor remains."
+    },
+    {
+      "id": "media",
+      "optional": true,
+      "rationale": "Authorised reference selection and eligibility.",
+      "scope": "Reference control",
+      "absenceMode": "Disable media control; owner constraints remain."
+    },
+    {
+      "id": "metadata",
+      "optional": true,
+      "rationale": "Authorised taxonomy and semantic checks.",
+      "scope": "Classification panel",
+      "absenceMode": "Disable panel."
+    },
+    {
+      "id": "seo",
+      "optional": true,
+      "rationale": "Source-qualified SEO assignment and preview.",
+      "scope": "SEO panel",
+      "absenceMode": "Disable panel."
+    },
+    {
+      "id": "error-normalisation",
+      "optional": false,
+      "scope": "All presentation modes",
+      "rationale": "Canonical safe error definitions and normalisation."
+    },
+    {
+      "id": "export",
+      "optional": true,
+      "rationale": "Authorised owner-selected safe rendering.",
+      "scope": "Document export",
+      "absenceMode": "Disable export."
+    }
+  ],
+  "relationships": [
+    {
+      "target": "rich-text",
+      "type": "interface-consumption",
+      "rationale": "Canonical format, validation and safe-tree model."
+    },
+    {
+      "target": "ui",
+      "type": "interface-consumption",
+      "rationale": "Accessible primitives and safe rendering."
+    },
+    {
+      "target": "theme-manager",
+      "type": "interface-consumption",
+      "rationale": "Effective semantic theme."
+    },
+    {
+      "target": "publisher",
+      "type": "interface-consumption",
+      "rationale": "Authoritative document queries, revision and lifecycle; collaboration contract required."
+    },
+    {
+      "target": "authentication",
+      "type": "information-exchange",
+      "rationale": "Source-qualified facts or independently host-composed provider view; no Editor service call."
+    },
+    {
+      "target": "authorisation",
+      "type": "information-exchange",
+      "rationale": "Source-qualified facts or independently host-composed provider view; no Editor service call."
+    },
+    {
+      "target": "media",
+      "type": "interface-consumption",
+      "rationale": "Authorised reference selection and eligibility."
+    },
+    {
+      "target": "metadata",
+      "type": "interface-consumption",
+      "rationale": "Authorised taxonomy and semantic checks."
+    },
+    {
+      "target": "seo",
+      "type": "interface-consumption",
+      "rationale": "Source-qualified SEO assignment and preview."
+    },
+    {
+      "target": "localisation",
+      "type": "information-exchange",
+      "rationale": "Source-qualified facts or independently host-composed provider view; no Editor service call."
+    },
+    {
+      "target": "search",
+      "type": "information-exchange",
+      "rationale": "Source-qualified facts or independently host-composed provider view; no Editor service call."
+    },
+    {
+      "target": "clock",
+      "type": "information-exchange",
+      "rationale": "Source-qualified facts or independently host-composed provider view; no Editor service call."
+    },
+    {
+      "target": "error-normalisation",
+      "type": "interface-consumption",
+      "rationale": "Preserve source facts and safe error projection."
+    },
+    {
+      "target": "workflow",
+      "type": "information-exchange",
+      "rationale": "Host-composed review decision view for member submissions; no Editor service call."
+    },
+    {
+      "target": "logging",
+      "type": "information-exchange",
+      "rationale": "Source-qualified facts or independently host-composed provider view; no Editor service call."
+    },
+    {
+      "target": "export",
+      "type": "interface-consumption",
+      "rationale": "Authorised owner-selected safe rendering."
+    },
+    {
+      "target": "help",
+      "type": "information-exchange",
+      "rationale": "Native resource/context contribution; independently mounted Help may consume Editor for supplementary authoring, with no reverse call."
+    }
+  ],
+  "governingDecisions": [
+    "ADR-0001",
+    "ADR-0009",
+    "ADR-0011",
+    "ADR-0012",
+    "ADR-0016",
+    "ADR-0019",
+    "ADR-0022"
+  ],
+  "unresolvedRelationships": []
+}
